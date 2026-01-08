@@ -1,29 +1,126 @@
 # Portfolio Feedback Platform
-  
-This is a project built with [Chef](https://chef.convex.dev) using [Convex](https://convex.dev) as its backend.
- You can find docs about Chef with useful information like how to deploy to production [here](https://docs.convex.dev/chef).
-  
-This project is connected to the Convex deployment named [`decisive-malamute-811`](https://dashboard.convex.dev/d/decisive-malamute-811).
-  
-## Project structure
-  
-The frontend code is in the `app` directory and is built with [Vite](https://vitejs.dev/).
-  
-The backend code is in the `convex` directory.
-  
-`npm run dev` will start the frontend and backend servers.
 
-## App authentication
+A modern web application built with React, Convex, and TailwindCSS that allows users to share their portfolios and receive valuable feedback from the community.
 
-Chef apps use [Convex Auth](https://auth.convex.dev/) with Anonymous auth for easy sign in. You may wish to change this before deploying your app.
+## Features
 
-## Developing and deploying your app
+- **User Authentication**: Secure sign-up and sign-in with email/password
+- **Portfolio Upload**: Upload portfolio images with title, description, category, and tags
+- **Browse Portfolios**: Search and filter portfolios by category
+- **Feedback System**: Give detailed feedback with ratings and comments
+- **Voting System**: Upvote/downvote portfolios
+- **Real-time Updates**: Live updates using Convex's reactive database
+- **Responsive Design**: Mobile-friendly interface with TailwindCSS
 
-Check out the [Convex docs](https://docs.convex.dev/) for more information on how to develop with Convex.
-* If you're new to Convex, the [Overview](https://docs.convex.dev/understanding/) is a good place to start
-* Check out the [Hosting and Deployment](https://docs.convex.dev/production/) docs for how to deploy your app
-* Read the [Best Practices](https://docs.convex.dev/understanding/best-practices/) guide for tips on how to improve you app further
+## Tech Stack
 
-## HTTP API
+- **Frontend**: React 19, TypeScript, TailwindCSS
+- **Backend**: Convex (reactive database with real-time updates)
+- **Authentication**: Convex Auth
+- **File Storage**: Convex Storage
+- **Notifications**: Sonner (toast notifications)
+- **Build Tool**: Vite
 
-User-defined http routes are defined in the `convex/router.ts` file. We split these routes into a separate file from `convex/http.ts` to allow us to prevent the LLM from modifying the authentication routes.
+## Getting Started
+
+### Prerequisites
+
+- Node.js (v18 or higher)
+- npm or yarn
+
+### Installation
+
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd portfolio-feedback-platform
+```
+
+2. Install dependencies:
+```bash
+npm install
+```
+
+3. Set up Convex:
+```bash
+npx convex dev
+```
+
+4. Start the development server:
+```bash
+npm run dev
+```
+
+The application will be available at `http://localhost:5173`.
+
+## Project Structure
+
+```
+src/
+├── components/
+│   ├── FeedbackModal.tsx    # Modal for giving feedback
+│   ├── PortfolioCard.tsx    # Individual portfolio card
+│   ├── PortfolioList.tsx    # List of portfolios with filtering
+│   └── UploadPortfolio.tsx  # Portfolio upload form
+├── lib/
+│   └── utils.ts             # Utility functions
+├── App.tsx                  # Main application component
+├── main.tsx                 # Application entry point
+└── index.css                # Global styles
+
+convex/
+├── auth.ts                  # Authentication configuration
+├── schema.ts                # Database schema
+├── portfolios.ts            # Portfolio-related functions
+├── feedback.ts              # Feedback-related functions
+└── votes.ts                 # Voting system functions
+```
+
+## Features Overview
+
+### Authentication
+- Email/password authentication
+- User registration and login
+- Protected routes for authenticated users
+
+### Portfolio Management
+- Upload portfolio images
+- Add title, description, category, and tags
+- View your own portfolios
+- Browse all published portfolios
+
+### Feedback System
+- Give feedback in different categories (Design, Usability, Content, Technical)
+- Rate portfolios with 1-5 stars
+- View all feedback for a portfolio
+- Real-time feedback updates
+
+### Voting System
+- Upvote/downvote portfolios
+- Real-time vote counts
+- Prevent duplicate voting
+
+### Search and Filtering
+- Search portfolios by title
+- Filter by category
+- Real-time search results
+
+## Database Schema
+
+The application uses three main tables:
+
+- **portfolios**: Store portfolio information, images, and metadata
+- **feedback**: Store user feedback with ratings and comments
+- **votes**: Store user votes (upvote/downvote) for portfolios
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Test thoroughly
+5. Submit a pull request
+
+## License
+
+This project is licensed under the MIT License.
